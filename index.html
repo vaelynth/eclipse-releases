@@ -108,11 +108,11 @@
     border:1px solid rgba(255,255,255,.14);border-radius:var(--r);background:#121419;
     overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4);
   }
-  .app-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--edge);background:#171A20}
-    .app-title{margin:0;text-align:left;line-height:1.1}
+  .app-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--edge);background:#171A20}
+    .app-title{grid-column:2;margin:0;text-align:center;line-height:1.15}
   .app-title b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.3em;color:var(--amber)}
   .app-title span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#7E858F}
-  .app-icons{display:flex;gap:5px;margin-left:auto}
+  .app-icons{grid-column:3;display:flex;gap:5px;justify-self:end}
   .app-icons i{width:16px;height:16px;border:1px solid var(--edge);border-radius:3px}
   .app-body{display:grid;grid-template-columns:132px minmax(0,1fr)}
   .app-side{border-right:1px solid var(--edge);padding:10px 8px;display:flex;flex-direction:column;gap:3px;background:#0F1116}
