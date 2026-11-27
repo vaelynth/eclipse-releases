@@ -6,15 +6,16 @@
 <title>Eclipse for Hill Climb Racing 2</title>
 <meta name="description" content="Eclipse is a mod menu for Hill Climb Racing 2. Runs inside Nexus. Current public release: v1.0.1.">
 <meta name="theme-color" content="#0B0C0F">
+<meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eclipse for Hill Climb Racing 2">
 <meta property="og:description" content="A mod menu for Hill Climb Racing 2. Runs inside Nexus.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/eclipse.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/plex-sans-var.woff2") format("woff2-variations");font-weight:400 600;font-style:normal;font-display:swap}
+  @font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/plex-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/plex-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
   :root{
     --bg:#0B0C0F;
     --card:#14161B;
@@ -63,7 +64,6 @@
   }
   .nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;color:var(--dim)}
   .nav a:hover{color:var(--text)}
-  .bar .btn{flex:none}
 
   /* buttons */
   .btn{
@@ -93,6 +93,15 @@
     border:1px solid var(--edge);border-radius:6px;padding:5px 9px;white-space:nowrap;
   }
   .chip b{color:var(--text);font-weight:500}
+  .risk{margin-top:18px;padding-left:11px;border-left:2px solid rgba(255,176,0,.55);font-size:12.5px;line-height:1.6;color:#AEB5BE;max-width:54ch}
+  .risk a{border-bottom:1px solid var(--edge-2)}
+  .risk a:hover{color:var(--amber);border-color:var(--amber)}
+  .ban{border:1px solid rgba(255,176,0,.45);background:rgba(255,176,0,.06);border-radius:10px;padding:14px 16px;margin-bottom:22px}
+  .ban b{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:5px}
+  .ban p{font-size:13.5px;line-height:1.62;color:#C4CAD3;max-width:76ch}
+  .ban p + p{margin-top:8px}
+  .ban a{border-bottom:1px solid rgba(255,176,0,.4);color:#E0E4EA}
+  .ban a:hover{color:var(--amber)}
 
   /* app preview */
   .app{
@@ -100,12 +109,10 @@
     overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4);
   }
   .app-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--edge);background:#171A20}
-  .res{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:#D3B268}
-  .res svg{width:11px;height:11px}
-  .app-title{margin:0 auto;text-align:center;line-height:1.1}
+    .app-title{margin:0;text-align:left;line-height:1.1}
   .app-title b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.3em;color:var(--amber)}
   .app-title span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#7E858F}
-  .app-icons{display:flex;gap:5px}
+  .app-icons{display:flex;gap:5px;margin-left:auto}
   .app-icons i{width:16px;height:16px;border:1px solid var(--edge);border-radius:3px}
   .app-body{display:grid;grid-template-columns:132px minmax(0,1fr)}
   .app-side{border-right:1px solid var(--edge);padding:10px 8px;display:flex;flex-direction:column;gap:3px;background:#0F1116}
@@ -169,15 +176,7 @@
     transition:border-color .14s ease,background .14s ease;
   }
   .card:hover{border-color:rgba(255,176,0,.32);background:var(--card-2)}
-  .card.starred{border-color:rgba(255,176,0,.45)}
   .card-top{display:flex;align-items:center;gap:9px}
-  .star-btn{
-    background:none;border:0;padding:6px;margin:-6px -4px -6px -6px;cursor:pointer;color:#565B64;flex:none;line-height:0;
-    transition:color .14s ease;
-  }
-  .star-btn svg{width:14px;height:14px}
-  .star-btn:hover{color:#9AA0A9}
-  .star-btn[aria-pressed="true"]{color:var(--amber)}
   .card h3{font-size:15.5px;font-weight:500;letter-spacing:.01em;flex:1}
   .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--edge);border-radius:4px;padding:3px 6px;white-space:nowrap}
   .card p{font-size:13.5px;line-height:1.55;color:#A9B0BA}
@@ -264,18 +263,16 @@
     .hero-in{grid-template-columns:1fr}
     .app{max-width:520px}
     .overview,.install,.faq{grid-template-columns:1fr}
-    .nav{display:none}
   }
   @media (max-width:600px){
     .app-side{display:none}
     .app-body{grid-template-columns:1fr}
     .bar-in{height:54px;gap:12px}
-    .bar .btn{padding:9px 11px;font-size:9.5px}
+    .nav{display:none}
     .facts{gap:6px}
     .chip{font-size:9.5px;padding:4px 7px}
     .actions .btn{flex:1 1 auto}
     .dl{grid-template-columns:70px minmax(0,1fr)}
-    .app-head .res:nth-of-type(2){display:none}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -291,7 +288,7 @@
     <a class="brand" href="#top" aria-label="Eclipse, back to top">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#08090C"/><circle cx="16" cy="16" r="11" fill="none" stroke="#FFB000" stroke-width="1.2"/><circle cx="16" cy="16" r="7" fill="#08090C" stroke="#3D2C06" stroke-width="2.6"/><path d="M16 5a11 11 0 0 1 11 11" fill="none" stroke="#FFB000" stroke-width="1.8"/></svg>
       <b>ECLIPSE</b>
-      <span class="ver">v1.0.1</span>
+      <span class="ver" id="verChip">v1.0.1</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#menus">Menus</a>
@@ -300,10 +297,6 @@
       <a href="#faq">FAQ</a>
       <a href="#releases">Releases</a>
     </nav>
-    <a class="btn" href="https://github.com/vaelynth/eclipse-releases/releases/download/v1.0.1/Eclipse-v1.0.1-arm64-release.zip">
-      Download
-      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.2v6.4M3.2 5.2 6 8l2.8-2.8M2 10.4h8" stroke="currentColor" stroke-width="1.3"/></svg>
-    </a>
   </div>
 </header>
 
@@ -327,18 +320,11 @@
           <span class="chip"><b>SHA-256</b> published</span>
           <span class="chip">Closed source</span>
         </div>
+        <p class="risk">Use a guest account. Fingersoft can ban accounts that use Eclipse, and a ban cannot be undone. <a href="terms.html">Terms of Service</a></p>
       </div>
 
       <div class="app" aria-label="Preview of the Eclipse menu">
         <div class="app-head">
-          <span class="res">
-            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.6" stroke="#C9A75B" stroke-width="1.1"/><path d="M6 3.4v5.2" stroke="#C9A75B" stroke-width="1.1"/></svg>
-            3 551 738
-          </span>
-          <span class="res">
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.4 10.2 6 6 10.6 1.8 6Z" stroke="#8FA3B8" stroke-width="1.1" fill="none"/></svg>
-            5 011 193
-          </span>
           <span class="app-title"><b>ECLIPSE</b><span>1.0.1</span></span>
           <span class="app-icons" aria-hidden="true"><i></i><i></i></span>
         </div>
@@ -420,7 +406,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>The menus</h2>
-        <p>The order matches the shipped overlay. Search filters the list. Star a card to mark it. More menus are in progress.</p>
+        <p>The order matches the shipped overlay. Search filters the list. More menus are in progress.</p>
       </div>
 
       <div class="tools">
@@ -434,7 +420,6 @@
       <div class="grid" id="grid">
         <article class="card" data-name="account">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Account"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Account</h3>
             <span class="tag">28 resources</span>
           </div>
@@ -443,7 +428,6 @@
 
         <article class="card" data-name="adventure">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Adventure"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Adventure</h3>
             <span class="tag">5,000 m guard</span>
           </div>
@@ -452,7 +436,6 @@
 
         <article class="card" data-name="cups">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Cups"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Cups</h3>
             <span class="tag">0 to 600 s</span>
           </div>
@@ -461,7 +444,6 @@
 
         <article class="card" data-name="team">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Team"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Team</h3>
             <span class="tag">Team events</span>
           </div>
@@ -470,7 +452,6 @@
 
         <article class="card" data-name="player">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Player"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Player</h3>
             <span class="tag">Frame control</span>
           </div>
@@ -479,7 +460,6 @@
 
         <article class="card" data-name="shop">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Shop"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Shop</h3>
             <span class="tag">19 chest types</span>
           </div>
@@ -488,7 +468,6 @@
 
         <article class="card" data-name="vehicle">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Vehicle"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Vehicle</h3>
             <span class="tag">3 to 50 slots</span>
           </div>
@@ -497,7 +476,6 @@
 
         <article class="card" data-name="world">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star World"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>World</h3>
             <span class="tag">Live physics</span>
           </div>
@@ -506,7 +484,6 @@
 
         <article class="card" data-name="event">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Event"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Event</h3>
             <span class="tag">Event rules</span>
           </div>
@@ -515,7 +492,6 @@
 
         <article class="card" data-name="creative">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Creative"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Creative</h3>
             <span class="tag">Level editor</span>
           </div>
@@ -524,7 +500,6 @@
 
         <article class="card" data-name="camera">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Camera"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Camera</h3>
             <span class="tag">Two limits</span>
           </div>
@@ -533,7 +508,6 @@
 
         <article class="card" data-name="graphics">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Graphics"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Graphics</h3>
             <span class="tag">Render only</span>
           </div>
@@ -542,7 +516,6 @@
 
         <article class="card" data-name="debug">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Debug"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Debug</h3>
             <span class="tag">Instrumentation</span>
           </div>
@@ -551,7 +524,6 @@
 
         <article class="card" data-name="research">
           <div class="card-top">
-            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Research"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <h3>Research</h3>
             <span class="tag">Read only</span>
           </div>
@@ -593,6 +565,11 @@
         <h2>Install</h2>
         <p>The release archive contains exactly one file. If yours contains an installer, it did not come from this repository.</p>
       </div>
+      <div class="ban">
+        <b>Guest accounts only</b>
+        <p>Eclipse changes account state, and Fingersoft can detect it and ban the account. A ban is permanent: we cannot undo it, appeal it, or recover anything on it. We will not help with bans, and we are not responsible for what happens to an account you run Eclipse on.</p>
+        <p>Run it on a guest account. Never on your main account, and never on an account you would mind losing. See the <a href="terms.html">Terms of Service</a>.</p>
+      </div>
       <div class="install">
         <div class="block">
           <h3>Before you start</h3>
@@ -626,6 +603,10 @@
       <div class="faq">
         <p class="dim" style="font-size:13.5px;line-height:1.65;max-width:36ch">Eclipse is a memory level tool. It can desynchronize the client, and Fingersoft can change or reject anything it sends.</p>
         <div class="faq-list">
+          <details>
+            <summary>Can my account get banned?</summary>
+            <p>Yes. Eclipse writes to account state and Fingersoft can detect and ban accounts that use it. Bans are permanent and we will not appeal or reverse one. Use a guest account and keep your main account out of it.</p>
+          </details>
           <details>
             <summary>Does it work on an emulator, x86 tablet or iOS?</summary>
             <p>Not yet. Current releases are ARM64/AArch64 only. An x86_64 build is in progress, but nothing has shipped for it. iOS is not supported.</p>
@@ -663,9 +644,9 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Releases</h2>
-        <p>Two public builds, same single file payload. Check the target version before you load one.</p>
+        <p>Downloads come from GitHub Releases. This list is read from the repository, so new builds appear as soon as they are published.</p>
       </div>
-      <div class="rels">
+      <div class="rels" id="rels">
         <article class="rel current">
           <div class="rel-head">
             <span class="rel-ver">v1.0.1</span>
@@ -716,7 +697,7 @@
           </div>
         </article>
       </div>
-      <p class="dist">Downloads are served from GitHub Releases. Check the SHA-256 against the archive before loading it. If it differs, delete it and download again.</p>
+      <p class="dist">Downloads are served from GitHub Releases. Check the SHA-256 against the archive before loading it. If it differs, delete it and download again. <a href="https://github.com/vaelynth/eclipse-releases/releases">All releases on GitHub</a></p>
     </div>
   </section>
 </main>
@@ -730,10 +711,12 @@
       </div>
       <p>Hill Climb Racing 2 is a trademark of Fingersoft. Eclipse is an independent project and is not affiliated with or endorsed by Fingersoft.</p>
       <p>Closed source software. Redistribution permitted for unmodified official releases only. © 2026 Vaelynth Organization.</p>
+      <p>No analytics, no cookies, no third party fonts. Release data is read from GitHub's public API.</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/vaelynth/eclipse-releases">GitHub</a>
       <a href="https://github.com/vaelynth/eclipse-releases/releases">Releases</a>
+      <a href="terms.html">Terms</a>
       <a href="https://github.com/vaelynth/eclipse-releases/blob/main/LICENSE">License</a>
       <a href="#top">Top</a>
     </div>
@@ -768,48 +751,124 @@
   }
   q.addEventListener('input', filter);
 
-  // stars
-  var key = 'eclipse-starred';
-  var saved = [];
-  try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { saved = []; }
-
-  cards.forEach(function (c) {
-    var btn = c.querySelector('.star-btn');
-    var name = c.getAttribute('data-name');
-    function set(on) {
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.setAttribute('aria-label', (on ? 'Unstar ' : 'Star ') + c.querySelector('h3').textContent);
-      c.classList.toggle('starred', on);
-      saved = saved.filter(function (n) { return n !== name; });
-      if (on) saved.push(name);
-      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
-    }
-    set(saved.indexOf(name) > -1);
-    btn.addEventListener('click', function () {
-      set(btn.getAttribute('aria-pressed') !== 'true');
-    });
-  });
-
   // sha copy
-  document.querySelectorAll('.copy').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var text = b.getAttribute('data-copy');
-      var done = function () {
-        b.textContent = 'Copied';
-        setTimeout(function () { b.textContent = 'Copy'; }, 1400);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {});
-      } else {
-        var t = document.createElement('textarea');
-        t.value = text;
-        document.body.appendChild(t);
-        t.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(t);
-      }
+  function bindCopy(root) {
+    root.querySelectorAll('.copy').forEach(function (b) {
+      if (b.dataset.bound) return;
+      b.dataset.bound = '1';
+      b.addEventListener('click', function () {
+        var text = b.getAttribute('data-copy');
+        var done = function () {
+          b.textContent = 'Copied';
+          setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var t = document.createElement('textarea');
+          t.value = text;
+          document.body.appendChild(t);
+          t.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(t);
+        }
+      });
     });
-  });
+  }
+  bindCopy(document);
+
+  // releases, read from the public repository
+  var REPO = 'vaelynth/eclipse-releases';
+  var rels = document.getElementById('rels');
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtSize(b) {
+    if (!b) return '';
+    return b.toLocaleString('en-US') + ' bytes \u00b7 ' + (b / 1048576).toFixed(2) + ' MiB';
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+  function targetOf(body, assetName) {
+    var v = body ? body.match(/supported version:?\**\s*([0-9][0-9.]*)/i) : null;
+    var a = body ? body.match(/architecture:?\**\s*([A-Za-z0-9_() ]{3,20})/i) : null;
+    var out = [];
+    if (v) out.push('HCR2 ' + v[1]);
+    if (a) {
+      out.push(a[1].replace(/\s+/g, ' ').trim());
+    } else if (assetName) {
+      var m = assetName.match(/-(arm64|x86_64|x86)-/i);
+      if (m) out.push(m[1].toLowerCase() === 'x86' ? 'x86' : m[1].toUpperCase());
+    }
+    return out.join(' \u00b7 ');
+  }
+  function summaryOf(body) {
+    if (!body) return '';
+    var lines = body.replace(/\r/g, '').split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var t = lines[i].trim();
+      if (!t) continue;
+      if (/^#{1,6}\s/.test(t)) continue;
+      if (/^[-*_]{3,}$/.test(t)) continue;
+      t = t.replace(/^[-*+]\s+/, '').replace(/\*\*|__/g, '').replace(/[*_`]/g, '').trim();
+      if (/^(game|supported version|architecture|compatibility)\s*:/i.test(t)) continue;
+      if (t.length < 20) continue;
+      if (t.length > 190) t = t.slice(0, 187).replace(/\s+\S*$/, '') + '...';
+      return t;
+    }
+    return '';
+  }
+
+  fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=5', {
+    headers: { Accept: 'application/vnd.github+json' }
+  })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (list) {
+      list = (list || []).filter(function (r) { return !r.draft; });
+      if (!list.length) return;
+
+      var chip = document.getElementById('verChip');
+      if (chip && list[0].tag_name) chip.textContent = list[0].tag_name;
+
+      rels.innerHTML = list.slice(0, 4).map(function (r, i) {
+        var a = (r.assets || [])[0];
+        var sha = a && a.digest && a.digest.indexOf('sha256:') === 0 ? a.digest.slice(7) : '';
+        var target = targetOf(r.body, a && a.name);
+        var summary = summaryOf(r.body);
+        var badge = i === 0
+          ? '<span class="tag" style="border-color:rgba(255,176,0,.4);color:var(--amber)">Current</span>'
+          : (r.prerelease ? '<span class="tag">Pre-release</span>' : '<span class="tag">Earlier</span>');
+
+        return '<article class="rel' + (i === 0 ? ' current' : '') + '">' +
+          '<div class="rel-head"><span class="rel-ver">' + esc(r.tag_name) + '</span>' + badge +
+          '<span class="rel-date mono">' + esc(fmtDate(r.published_at || r.created_at)) + '</span></div>' +
+          (summary ? '<p>' + esc(summary) + '</p>' : '') +
+          '<dl class="dl">' +
+            (target ? '<dt>Target</dt><dd>' + esc(target) + '</dd>' : '') +
+            (a
+              ? '<dt>Asset</dt><dd>' + esc(a.name) + '</dd><dt>Size</dt><dd>' + esc(fmtSize(a.size)) + '</dd>'
+              : '<dt>Asset</dt><dd>No build attached</dd>') +
+            (sha
+              ? '<dt>SHA-256</dt><dd><span class="sha-row"><span>' + esc(sha) + '</span>' +
+                '<button class="copy" type="button" data-copy="' + esc(sha) + '">Copy</button></span></dd>'
+              : '') +
+          '</dl>' +
+          '<div class="rel-actions">' +
+            (a ? '<a class="btn' + (i === 0 ? '' : ' ghost') + '" href="' + esc(a.browser_download_url) + '">Download</a>' : '') +
+            '<a class="btn ghost" href="' + esc(r.html_url) + '">Release notes</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      bindCopy(rels);
+    })
+    .catch(function () { /* keep the list already on the page */ });
 </script>
 </body>
 </html>
