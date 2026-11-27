@@ -3,508 +3,396 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eclipse — HCR2 instrument panel</title>
-<meta name="description" content="Eclipse is a 14-menu mod bench for Hill Climb Racing 2 1.76.1 on ARM64. Runs on GameGuardian with Nexus. Current public release: v1.0.1.">
-<meta name="theme-color" content="#08090C">
+<title>Eclipse for Hill Climb Racing 2</title>
+<meta name="description" content="Eclipse is a 14-menu mod menu for Hill Climb Racing 2 1.76.1 on ARM64. Runs in GameGuardian with Nexus. Current public release: v1.0.1.">
+<meta name="theme-color" content="#0B0C0F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Eclipse — HCR2 instrument panel">
-<meta property="og:description" content="A 14-menu mod bench for Hill Climb Racing 2 1.76.1 on ARM64. Runs on GameGuardian with Nexus.">
+<meta property="og:title" content="Eclipse for Hill Climb Racing 2">
+<meta property="og:description" content="A 14-menu mod menu for Hill Climb Racing 2 1.76.1 on ARM64. Runs in GameGuardian with Nexus.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/eclipse.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@300;400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#08090C;
-    --panel:#12151A;
-    --panel-2:#1B1E24;
-    --gold:#3D2C06;
+    --bg:#0B0C0F;
+    --card:#14161B;
+    --card-2:#191C22;
+    --deep:#08090C;
     --amber:#FFB000;
-    --paper:#E6E8EB;
-    --dim:#8A8F98;
-    --line:rgba(230,232,235,.13);
-    --line-strong:rgba(230,232,235,.26);
-    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --amber-deep:#3D2C06;
+    --red:#B3352F;
+    --text:#E8EAEE;
+    --dim:#8B929C;
+    --edge:rgba(255,255,255,.09);
+    --edge-2:rgba(255,255,255,.18);
+    --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,monospace;
-    --serif:"Instrument Serif",Georgia,serif;
-    --pad:clamp(20px,4.2vw,56px);
-    --max:1320px;
+    --pad:clamp(18px,4vw,32px);
+    --r:12px;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
   body{
-    margin:0;
-    background:var(--ink);
-    color:var(--paper);
-    font-family:var(--sans);
-    font-weight:300;
-    font-size:16.5px;
-    line-height:1.55;
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:16px;line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  ::selection{background:var(--amber);color:var(--ink)}
+  ::selection{background:var(--amber);color:#08090C}
   a{color:inherit;text-decoration:none}
-  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
   img,svg{display:block;max-width:100%}
   h1,h2,h3,p{margin:0}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
   .dim{color:var(--dim)}
   .amber{color:var(--amber)}
-  .rule{border-top:1px solid var(--line)}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:var(--ink);padding:10px 16px;z-index:99}
+  .skip{position:absolute;left:-9999px;top:0;z-index:60;background:var(--amber);color:#08090C;padding:10px 16px}
   .skip:focus{left:12px;top:12px}
 
-  /* ---------- top rail ---------- */
-  .rail{
-    position:sticky;top:0;z-index:20;
-    background:var(--ink);
-    border-bottom:1px solid var(--line);
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:30;background:rgba(11,12,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+  .bar-in{max-width:1160px;margin:0 auto;padding:0 var(--pad);height:60px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;flex:none}
+  .brand svg{width:24px;height:24px;flex:none}
+  .brand b{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.22em}
+  .ver{
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--amber);
+    border:1px solid rgba(255,176,0,.35);border-radius:4px;padding:2px 6px;flex:none;
   }
-  .rail-in{
-    max-width:var(--max);margin:0 auto;padding:0 var(--pad);
-    height:64px;display:flex;align-items:center;gap:28px;
-  }
-  .mark{display:flex;align-items:center;gap:11px;flex:none}
-  .mark svg{width:25px;height:25px}
-  .mark-name{font-family:var(--mono);font-size:13px;letter-spacing:.26em;font-weight:500}
-  .rail-meta{display:flex;gap:22px;margin-left:auto;color:var(--dim)}
-  .rail-meta span{white-space:nowrap}
-  .rail-meta b{color:var(--paper);font-weight:400}
-  .rail .btn{flex:none}
+  .nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;color:var(--dim)}
+  .nav a:hover{color:var(--text)}
+  .bar .btn{flex:none}
 
-  /* ---------- buttons ---------- */
+  /* buttons */
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
-    padding:13px 20px;border:1px solid var(--amber);border-radius:2px;
-    background:var(--amber);color:var(--ink);font-weight:500;
-    transition:background .15s ease,color .15s ease,border-color .15s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;
+    padding:11px 16px;border-radius:8px;border:1px solid var(--amber);
+    background:var(--amber);color:#0B0C0F;cursor:pointer;
+    transition:background .14s ease,border-color .14s ease,color .14s ease;
   }
-  .btn:hover{background:var(--paper);border-color:var(--paper)}
-  .btn.ghost{background:transparent;color:var(--paper);border-color:var(--line-strong)}
-  .btn.ghost:hover{background:var(--panel);border-color:var(--amber);color:var(--amber)}
+  .btn:hover{background:#FFC63D;border-color:#FFC63D}
+  .btn.ghost{background:transparent;border-color:var(--edge-2);color:var(--text)}
+  .btn.ghost:hover{background:var(--card-2);border-color:rgba(255,176,0,.5);color:var(--amber)}
   .btn svg{width:12px;height:12px;flex:none}
 
-  /* ---------- hero ---------- */
-  .hero{border-bottom:1px solid var(--line);overflow:hidden}
-  .hero-in{
-    display:grid;grid-template-columns:minmax(0,1.02fr) minmax(380px,.98fr);
-    gap:clamp(24px,4vw,64px);align-items:center;
-    padding-top:clamp(52px,7vw,92px);padding-bottom:clamp(48px,6vw,84px);
+  /* hero */
+  .hero{padding:clamp(44px,7vw,78px) 0 clamp(40px,5vw,64px);border-bottom:1px solid var(--edge)}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(28px,4vw,56px);align-items:center}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--amber);margin-bottom:18px}
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:none}
+  h1{font-size:clamp(34px,4.8vw,56px);font-weight:600;line-height:1.05;letter-spacing:-.022em;max-width:15ch;text-wrap:balance}
+  .lede{margin-top:20px;max-width:46ch;color:#B8BEC7;font-size:clamp(15.5px,1.5vw,17.5px);line-height:1.62}
+  .lede b{color:var(--text);font-weight:500}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chip{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim);
+    border:1px solid var(--edge);border-radius:6px;padding:5px 9px;white-space:nowrap;
   }
-  .eyebrow{display:flex;align-items:center;gap:12px;color:var(--amber);margin-bottom:26px}
-  .eyebrow::before{content:"";width:34px;height:1px;background:var(--amber);flex:none}
-  h1{
-    font-family:var(--serif);font-weight:400;
-    font-size:clamp(48px,6.4vw,86px);line-height:.98;letter-spacing:-.012em;
-    max-width:12ch;text-wrap:balance;
-  }
-  h1 em{font-style:italic;color:var(--amber)}
-  .lede{margin-top:26px;max-width:50ch;color:#B9BFC8;font-size:clamp(16px,1.5vw,18px);line-height:1.62}
-  .lede strong{color:var(--paper);font-weight:400}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .hero-foot{
-    display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;padding-top:18px;
-    border-top:1px solid var(--line);color:var(--dim);
-  }
-  .hero-foot .mono{display:flex;align-items:center;gap:8px}
-  .dot{width:6px;height:6px;background:var(--amber);border-radius:50%;flex:none}
+  .chip b{color:var(--text);font-weight:500}
 
-  /* dial */
-  .dial-box{position:relative;display:flex;flex-direction:column;align-items:center}
-  .dial-corners{position:absolute;inset:0;pointer-events:none}
-  .dial-corners::before,.dial-corners::after{
-    content:"";position:absolute;width:16px;height:16px;border:1px solid var(--line-strong);
+  /* app preview */
+  .app{
+    border:1px solid rgba(255,255,255,.14);border-radius:var(--r);background:#121419;
+    overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4);
   }
-  .dial-corners::before{left:0;top:0;border-right:0;border-bottom:0}
-  .dial-corners::after{right:0;bottom:0;border-left:0;border-top:0}
-  .dial{width:100%;max-width:540px;height:auto}
-  .dial-cap{
-    width:100%;max-width:540px;display:flex;justify-content:space-between;gap:16px;
-    border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--dim);
+  .app-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--edge);background:#171A20}
+  .res{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:#D3B268}
+  .res svg{width:11px;height:11px}
+  .app-title{margin:0 auto;text-align:center;line-height:1.1}
+  .app-title b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.3em;color:var(--amber)}
+  .app-title span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#7E858F}
+  .app-icons{display:flex;gap:5px}
+  .app-icons i{width:16px;height:16px;border:1px solid var(--edge);border-radius:3px}
+  .app-body{display:grid;grid-template-columns:132px minmax(0,1fr)}
+  .app-side{border-right:1px solid var(--edge);padding:10px 8px;display:flex;flex-direction:column;gap:3px;background:#0F1116}
+  .app-search{
+    font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:#7E858F;
+    border:1px solid var(--edge);border-radius:4px;padding:5px 7px;margin-bottom:6px;
   }
-  .dial text{font-family:var(--mono);fill:var(--paper)}
-  .dial .tick{stroke:var(--line-strong)}
-  .dial .tick-major{stroke:var(--amber)}
-  .dial .ring{fill:none;stroke:var(--line)}
-  .dial .ring-strong{fill:none;stroke:var(--line-strong)}
-  .dial .ring-amber{fill:none;stroke:var(--amber)}
-  .dial .label{font-size:9px;letter-spacing:1.4px;fill:var(--dim)}
-  .dial .data{font-size:20px;letter-spacing:1.6px;font-weight:500}
-  .dial .data-sm{font-size:11px;letter-spacing:1.7px;fill:var(--paper)}
-  .dial .orbit{transform-origin:300px 300px;animation:orbit 120s linear infinite}
-  @keyframes orbit{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.dial .orbit{animation:none}html{scroll-behavior:auto}}
+  .app-item{
+    display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:4px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:#A3A9B2;white-space:nowrap;
+  }
+  .app-item i{width:12px;height:12px;border:1px solid var(--edge-2);border-radius:50%;flex:none}
+  .app-item.on{background:rgba(255,176,0,.13);color:var(--amber)}
+  .app-item.on i{border-color:var(--amber)}
+  .app-exit{margin-top:auto;display:flex;align-items:center;justify-content:center;padding:6px;border-radius:4px;background:var(--red);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.14em}
+  .app-main{padding:10px;display:flex;flex-direction:column;gap:7px}
+  .app-card{border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px 10px;background:#1A1D24;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center}
+  .app-card .star-i{width:12px;height:12px;color:#666C76}
+  .app-card h4{margin:0;font-size:11.5px;font-weight:500;letter-spacing:.01em;display:flex;align-items:center;gap:5px}
+  .app-card h4 svg{width:7px;height:7px;color:var(--amber);flex:none}
+  .app-card p{font-size:9.6px;line-height:1.4;color:#8B929C;margin-top:2px}
+  .sw{
+    width:26px;height:14px;border-radius:7px;border:1px solid var(--edge-2);background:#12151A;
+    position:relative;flex:none;cursor:pointer;padding:0;
+  }
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:8px;height:8px;border-radius:50%;background:#5B6069;transition:left .14s ease,background .14s ease}
+  .sw[aria-pressed="true"]{border-color:var(--amber);background:rgba(255,176,0,.16)}
+  .sw[aria-pressed="true"]::after{left:14px;background:var(--amber)}
 
-  /* ---------- spec strip ---------- */
-  .spec{border-bottom:1px solid var(--line)}
-  .spec-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-  .spec-cell{padding:22px 26px 24px;border-left:1px solid var(--line)}
-  .spec-cell:first-child{border-left:0;padding-left:0}
-  .spec-cell .mono{color:var(--dim);display:block;margin-bottom:8px}
-  .spec-cell .val{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--paper)}
-  .spec-cell .val em{color:var(--dim);text-decoration:none;font-size:11px}
-
-  /* ---------- section chrome ---------- */
-  section{padding:clamp(64px,8vw,110px) 0;border-bottom:1px solid var(--line)}
-  .sec-head{
-    display:grid;grid-template-columns:84px minmax(0,1fr) minmax(260px,360px);
-    gap:24px;align-items:end;margin-bottom:clamp(36px,5vw,60px);
-  }
-  .sec-no{color:var(--amber);padding-bottom:8px;white-space:nowrap}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1;letter-spacing:-.008em}
-  h2 em{font-style:italic;color:var(--amber)}
-  .sec-note{color:var(--dim);font-size:14.5px;line-height:1.6;padding-bottom:6px}
+  /* sections */
+  section{padding:clamp(52px,6.5vw,84px) 0;border-bottom:1px solid var(--edge)}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin-bottom:clamp(26px,3.4vw,38px)}
+  .sec-head h2{font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.015em;line-height:1.15;flex:1 1 320px}
+  .sec-head p{color:var(--dim);font-size:14.5px;max-width:44ch;flex:1 1 300px;line-height:1.6}
 
   /* overview */
-  .plate{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,96px)}
-  .plate p{color:#C6CBD2;max-width:62ch;font-size:clamp(17px,1.7vw,20px);line-height:1.6}
-  .plate p + p{margin-top:20px}
-  .plate p strong{color:var(--paper);font-weight:400}
-  .plate-aside{border-top:1px solid var(--line-strong);padding-top:16px}
-  .plate-aside .mono{color:var(--dim)}
-  .plate-aside strong{
-    display:block;font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);
-    font-weight:400;line-height:1.15;margin:12px 0 10px;
+  .overview{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,64px);align-items:start}
+  .overview p{color:#BFC5CE;font-size:16.5px;line-height:1.68;max-width:60ch}
+  .overview p + p{margin-top:16px}
+  .overview b{color:var(--text);font-weight:500}
+  .note{border:1px solid var(--edge);border-left:2px solid var(--amber);border-radius:0 var(--r) var(--r) 0;background:var(--card);padding:16px 18px}
+  .note .mono{color:var(--dim);display:block;margin-bottom:8px}
+  .note p{font-size:14px;line-height:1.6;color:#C4CAD3}
+
+  /* menus */
+  .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+  .search{position:relative;flex:1 1 260px;max-width:340px}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--dim);pointer-events:none}
+  .search input{
+    width:100%;font-family:var(--sans);font-size:14px;color:var(--text);
+    background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:10px 12px 10px 32px;
   }
-  .plate-aside p{font-size:14px;line-height:1.6;color:var(--dim)}
-
-  /* capability ledger */
-  .ledger{border-top:1px solid var(--line-strong)}
-  .row{
-    display:grid;grid-template-columns:64px 190px minmax(0,1fr) 168px;
-    gap:20px;align-items:start;padding:19px 0;border-bottom:1px solid var(--line);
-    transition:background .12s ease,padding .12s ease;
+  .search input::placeholder{color:#7E858F}
+  .search input:focus{border-color:rgba(255,176,0,.55);outline:none}
+  .count{color:var(--dim);white-space:nowrap}
+  .count b{color:var(--text);font-weight:500}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .card{
+    border:1px solid var(--edge);border-radius:var(--r);background:var(--card);
+    padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;
+    transition:border-color .14s ease,background .14s ease;
   }
-  .row:hover{background:var(--panel);padding-left:12px;padding-right:12px}
-  .row-no{font-family:var(--mono);font-size:11px;color:var(--dim);padding-top:4px}
-  .row-name{font-family:var(--mono);font-size:13px;letter-spacing:.13em;padding-top:2px}
-  .row-desc{color:#B9BFC8;font-size:14.5px;line-height:1.55}
-  .row-meta{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim);text-align:right;padding-top:5px;text-transform:uppercase}
-  .ledger-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px;color:var(--dim)}
-  .ledger-foot a{color:var(--paper);border-bottom:1px solid var(--line-strong)}
-  .ledger-foot a:hover{color:var(--amber);border-color:var(--amber)}
+  .card:hover{border-color:rgba(255,176,0,.32);background:var(--card-2)}
+  .card.starred{border-color:rgba(255,176,0,.45)}
+  .card-top{display:flex;align-items:center;gap:9px}
+  .star-btn{
+    background:none;border:0;padding:6px;margin:-6px -4px -6px -6px;cursor:pointer;color:#565B64;flex:none;line-height:0;
+    transition:color .14s ease;
+  }
+  .star-btn svg{width:14px;height:14px}
+  .star-btn:hover{color:#9AA0A9}
+  .star-btn[aria-pressed="true"]{color:var(--amber)}
+  .card h3{font-size:15.5px;font-weight:500;letter-spacing:.01em;flex:1}
+  .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--edge);border-radius:4px;padding:3px 6px;white-space:nowrap}
+  .card p{font-size:13.5px;line-height:1.55;color:#A9B0BA}
+  .empty{display:none;padding:28px;border:1px dashed var(--edge-2);border-radius:var(--r);color:var(--dim);font-size:14px;text-align:center}
+  .empty.on{display:block}
 
-  /* research spread */
-  .research{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,7vw,100px);align-items:start}
-  .research-copy p{color:#C6CBD2;max-width:46ch;font-size:17px;line-height:1.65}
-  .research-copy p + p{margin-top:16px}
-  .research-copy .mono{margin-bottom:18px;color:var(--amber)}
-  .scan{border:1px solid var(--line-strong);background:var(--panel)}
-  .scan-top{display:flex;justify-content:space-between;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);color:var(--dim)}
-  .scan-grid{display:grid;grid-template-columns:132px 1fr}
-  .scan-grid > div{padding:14px 18px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
-  .scan-grid > div:nth-child(odd){border-left:0;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-  .scan-grid > div:nth-child(even){font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--paper)}
-  .scan-grid > div:nth-last-child(-n+2){border-bottom:0}
-  .scan-foot{padding:12px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;background:var(--panel-2)}
+  /* theme strip */
+  .theme{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}
+  .swatch{border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--card)}
+  .swatch i{display:block;height:56px}
+  .swatch div{padding:9px 11px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .swatch span{font-size:12.5px;color:#C4CAD3}
+  .swatch code{font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .tokens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px;margin-top:22px}
+  .tokens div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--edge);font-size:13.5px;color:var(--dim)}
+  .tokens b{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--text);letter-spacing:.03em;text-align:right}
 
-  /* interface specimen */
-  .interface{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-  .specimen{border:1px solid var(--line-strong);background:var(--panel);padding:22px;border-radius:12px}
-  .specimen-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
-  .specimen-title{font-family:var(--mono);font-size:11px;letter-spacing:.16em}
-  .specimen-dots{display:flex;gap:6px}
-  .specimen-dots i{width:7px;height:7px;border:1px solid var(--line-strong);border-radius:50%}
-  .specimen-dots i:first-child{background:var(--amber);border-color:var(--amber)}
-  .specimen-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
-  .specimen-row:last-child{border-bottom:0}
-  .specimen-row span:first-child{font-size:14px;color:#C6CBD2}
-  .toggle{width:34px;height:18px;border:1px solid var(--line-strong);border-radius:9px;position:relative;flex:none}
-  .toggle::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--dim)}
-  .toggle.on{border-color:var(--amber)}
-  .toggle.on::after{left:auto;right:2px;background:var(--amber)}
-  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}
-  .swatch{height:44px;border:1px solid var(--line);position:relative}
-  .swatch span{position:absolute;left:5px;bottom:3px;font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:var(--paper);mix-blend-mode:difference}
-  .interface-copy p{color:#C6CBD2;font-size:17px;line-height:1.65;max-width:48ch}
-  .interface-copy p + p{margin-top:16px}
-  .token-list{margin-top:26px;border-top:1px solid var(--line)}
-  .token-list div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
-  .token-list dt{color:var(--dim)}
-  .token-list dd{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
-
-  /* requirements */
-  .req{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px)}
-  .req h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;font-weight:500;color:var(--amber);margin-bottom:20px;text-transform:uppercase}
-  .checklist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
-  .checklist li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:#C6CBD2;font-size:14.5px;line-height:1.5}
-  .checklist li::before{content:"";width:6px;height:6px;margin-top:8px;background:var(--amber);flex:none}
-  .checklist b{color:var(--paper);font-weight:400}
-  .steps{counter-reset:s;list-style:none;margin:0;padding:0}
-  .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px;padding:0 0 22px;position:relative}
+  /* install */
+  .install{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,56px);align-items:start}
+  .block h3{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+  .checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .checks li{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.55;color:#BFC5CE}
+  .checks svg{width:14px;height:14px;color:var(--amber);margin-top:3px}
+  .checks b{color:var(--text);font-weight:500}
+  .warn{margin-top:16px;font-size:13px;line-height:1.6;color:var(--dim);border:1px solid rgba(255,176,0,.25);background:rgba(255,176,0,.05);border-radius:8px;padding:12px 14px}
+  .warn b{color:var(--amber);font-weight:500}
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:12px;padding:13px 14px;border:1px solid var(--edge);border-radius:10px;background:var(--card)}
   .steps li::before{
-    content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:10px;letter-spacing:.08em;
-    color:var(--amber);padding-top:3px;
+    content:counter(s);font-family:var(--mono);font-size:11px;color:var(--amber);
+    width:22px;height:22px;border:1px solid rgba(255,176,0,.35);border-radius:5px;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
   }
-  .steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:22px;bottom:6px;width:1px;background:var(--line)}
-  .steps strong{display:block;font-weight:400;font-size:15.5px;color:var(--paper);margin-bottom:2px}
-  .steps p{color:var(--dim);font-size:14px;line-height:1.55}
-  .steps code,.inline-code{font-family:var(--mono);font-size:12px;color:var(--amber);background:rgba(255,176,0,.07);padding:1px 5px;border-radius:2px}
-  .warn{margin-top:26px;border-left:2px solid var(--amber);padding:2px 0 2px 16px;color:var(--dim);font-size:13.5px;line-height:1.6}
-  .warn b{color:var(--paper);font-weight:400}
+  .steps strong{display:block;font-size:14.5px;font-weight:500;color:var(--text);margin-bottom:2px}
+  .steps p{font-size:13px;line-height:1.55;color:#9BA2AC}
+  code.inl{font-family:var(--mono);font-size:11.5px;color:var(--amber);background:rgba(255,176,0,.08);border-radius:4px;padding:1px 5px;white-space:nowrap}
 
   /* faq */
-  .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,6vw,80px);align-items:start}
-  .faq-list{border-top:1px solid var(--line-strong)}
-  details{border-bottom:1px solid var(--line)}
-  summary{
-    list-style:none;cursor:pointer;display:flex;gap:18px;justify-content:space-between;align-items:baseline;
-    padding:18px 0;font-size:16px;color:var(--paper);
-  }
+  .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,56px);align-items:start}
+  .faq-list{border-top:1px solid var(--edge)}
+  details{border-bottom:1px solid var(--edge)}
+  summary{list-style:none;cursor:pointer;display:flex;gap:16px;justify-content:space-between;align-items:baseline;padding:15px 2px;font-size:15px;font-weight:500}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-family:var(--mono);color:var(--amber);font-size:15px;flex:none}
-  details[open] summary::after{content:"–"}
-  details p{padding:0 34px 20px 0;color:var(--dim);font-size:14.5px;line-height:1.65;max-width:66ch}
-  details p a{color:var(--paper);border-bottom:1px solid var(--line-strong)}
-  details p a:hover{color:var(--amber);border-color:var(--amber)}
+  summary::after{content:"+";font-family:var(--mono);color:var(--amber);font-size:14px;flex:none}
+  details[open] summary::after{content:"\2212"}
+  details p{padding:0 30px 16px 2px;color:#A9B0BA;font-size:14px;line-height:1.62;max-width:66ch}
+  details a{border-bottom:1px solid var(--edge-2)}
+  details a:hover{color:var(--amber);border-color:var(--amber)}
 
   /* releases */
-  .rel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,90px)}
-  .release{border-top:1px solid var(--line-strong);padding-top:22px}
-  .release + .release{margin-top:38px}
-  .release-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 18px;margin-bottom:8px}
-  .release-ver{font-family:var(--serif);font-size:32px;line-height:1}
-  .release-tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--amber);border:1px solid rgba(255,176,0,.34);padding:3px 7px;border-radius:2px}
-  .release-date{color:var(--dim);margin-left:auto}
-  .release p{color:#B9BFC8;font-size:14.5px;max-width:54ch}
-  .release dl{display:grid;grid-template-columns:100px 1fr;gap:6px 16px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-  .release dt{color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding-top:2px}
-  .release dd{margin:0;font-family:var(--mono);font-size:11px;color:var(--paper);word-break:break-all;line-height:1.6}
-  .rel-aside{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)}
-  .rel-aside p{color:var(--dim);font-size:14px;line-height:1.65}
-  .rel-aside p + p{margin-top:14px}
-  .rel-aside .btn{margin-top:22px}
-  .rel-links{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
-  .rel-links li{border-bottom:1px solid var(--line)}
-  .rel-links a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:14px;color:#C6CBD2}
-  .rel-links a:hover{color:var(--amber)}
-  .rel-links span{font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .rels{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+  .rel{border:1px solid var(--edge);border-radius:var(--r);background:var(--card);padding:18px}
+  .rel.current{border-color:rgba(255,176,0,.4)}
+  .rel-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .rel-ver{font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .rel-date{margin-left:auto;color:var(--dim)}
+  .rel p{font-size:13.5px;line-height:1.55;color:#A9B0BA}
+  .dl{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--edge);display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px 12px}
+  .dl dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#858C96;padding-top:2px}
+  .dl dd{margin:0;font-family:var(--mono);font-size:11px;line-height:1.6;color:#D3D8DF;word-break:break-all}
+  .sha-row{display:flex;gap:8px;align-items:flex-start}
+  .copy{
+    background:none;border:1px solid var(--edge);border-radius:5px;color:var(--dim);cursor:pointer;
+    font-family:var(--mono);font-size:9px;letter-spacing:.06em;padding:3px 6px;flex:none;
+  }
+  .copy:hover{border-color:rgba(255,176,0,.5);color:var(--amber)}
+  .rel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .dist{margin-top:12px;font-size:13px;color:var(--dim);line-height:1.6}
+  .dist a{border-bottom:1px solid var(--edge-2)}
+  .dist a:hover{color:var(--amber);border-color:var(--amber)}
 
   /* footer */
-  footer{padding:46px 0 54px}
-  .foot{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
-  .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-  .foot-brand svg{width:22px;height:22px}
-  .foot p{color:var(--dim);font-size:12.5px;line-height:1.6;max-width:62ch}
+  footer{padding:40px 0 48px}
+  .foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+  .foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .foot-brand svg{width:20px;height:20px}
+  .foot p{font-size:12px;line-height:1.65;color:#8A9099;max-width:62ch}
   .foot p + p{margin-top:6px}
-  .foot-links{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
-  .foot-links a{color:var(--dim);border-bottom:1px solid transparent}
-  .foot-links a:hover{color:var(--amber);border-color:var(--amber)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:18px}
+  .foot-links a{font-size:12px;color:var(--dim)}
+  .foot-links a:hover{color:var(--amber)}
 
-  @media (max-width:1080px){
-    .rail-meta span:nth-child(2){display:none}
-    .hero-in{grid-template-columns:1fr;gap:44px}
-    .dial-box{align-items:flex-start}
-    .dial{max-width:500px}
-    .dial-cap{max-width:500px}
-    .sec-head{grid-template-columns:72px 1fr;align-items:start}
-    .sec-note{grid-column:2;max-width:56ch;padding-bottom:0}
-    .row{grid-template-columns:44px 150px minmax(0,1fr);gap:16px}
-    .row-meta{grid-column:3;text-align:left;padding-top:4px}
-    .plate,.research,.interface,.req,.faq,.rel-grid{grid-template-columns:1fr}
-    .rel-aside{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:26px}
+  @media (max-width:980px){
+    .hero-in{grid-template-columns:1fr}
+    .app{max-width:520px}
+    .overview,.install,.faq{grid-template-columns:1fr}
+    .nav{display:none}
   }
-  @media (max-width:760px){
-    body{font-size:16px}
-    .eyebrow{font-size:10px;letter-spacing:.11em}
-    .rail-in{height:56px;gap:12px}
-    .mark-name{font-size:11px;letter-spacing:.18em}
-    .rail-meta{display:none}
-    .rail .btn{padding:10px 12px;font-size:9.5px}
-    .spec-grid{grid-template-columns:1fr 1fr}
-    .spec-cell{padding:18px 18px 20px}
-    .spec-cell:nth-child(odd){border-left:0;padding-left:0}
-    .spec-cell:nth-child(n+3){border-top:1px solid var(--line)}
-    .sec-head{grid-template-columns:1fr;gap:12px}
-    .sec-no{padding-bottom:0}
-    .sec-note{grid-column:1}
-    .row{grid-template-columns:34px 1fr;gap:6px 14px;padding:16px 0}
-    .row-name{grid-column:2}
-    .row-desc{grid-column:2}
-    .row-meta{grid-column:2}
-    .ledger-foot a{white-space:nowrap}
-    .scan-grid{grid-template-columns:108px 1fr}
-    .scan-grid > div{padding:12px 14px}
-    .foot{grid-template-columns:1fr}
-    .foot-links{justify-content:flex-start}
+  @media (max-width:600px){
+    .app-side{display:none}
+    .app-body{grid-template-columns:1fr}
+    .bar-in{height:54px;gap:12px}
+    .bar .btn{padding:9px 11px;font-size:9.5px}
+    .facts{gap:6px}
+    .chip{font-size:9.5px;padding:4px 7px}
+    .actions .btn{flex:1 1 auto}
+    .dl{grid-template-columns:70px minmax(0,1fr)}
+    .app-head .res:nth-of-type(2){display:none}
   }
-  @media (max-width:420px){
-    .spec-grid{grid-template-columns:1fr}
-    .spec-cell{border-left:0;padding-left:0}
-    .spec-cell + .spec-cell{border-top:1px solid var(--line)}
-    .hero-actions .btn{width:100%}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="rail">
-  <div class="rail-in">
-    <a class="mark" href="#top" aria-label="Eclipse — back to top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#FFB000" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#08090C" stroke="#3D2C06" stroke-width="3"/><path d="M16 2a14 14 0 0 1 14 14" fill="none" stroke="#FFB000" stroke-width="1.5"/></svg>
-      <span class="mark-name">ECLIPSE</span>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="Eclipse, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#08090C"/><circle cx="16" cy="16" r="11" fill="none" stroke="#FFB000" stroke-width="1.2"/><circle cx="16" cy="16" r="7" fill="#08090C" stroke="#3D2C06" stroke-width="2.6"/><path d="M16 5a11 11 0 0 1 11 11" fill="none" stroke="#FFB000" stroke-width="1.8"/></svg>
+      <b>ECLIPSE</b>
+      <span class="ver">v1.0.1</span>
     </a>
-    <div class="rail-meta mono">
-      <span>HCR2 <b>1.76.1</b></span>
-      <span><b>ARM64</b></span>
-      <span>PUBLIC <b>v1.0.1</b></span>
-    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#menus">Menus</a>
+      <a href="#theme">Theme</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="#releases">Releases</a>
+    </nav>
     <a class="btn" href="https://github.com/vaelynth/eclipse-releases/releases/download/v1.0.1/Eclipse-v1.0.1-arm64-release.zip">
       Download
-      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v7M3 5.5 6 8.5l3-3M2 10.5h8" stroke="currentColor" stroke-width="1.2"/></svg>
+      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.2v6.4M3.2 5.2 6 8l2.8-2.8M2 10.4h8" stroke="currentColor" stroke-width="1.3"/></svg>
     </a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" id="top" style="padding-top:0;padding-bottom:0;border-bottom:0">
+  <section class="hero" id="top">
     <div class="wrap hero-in">
       <div>
-        <div class="eyebrow mono">Vaelynth Organization · Build 1.0.1</div>
-        <h1>The panel for everything the game <em>won't</em> show you.</h1>
-        <p class="lede">Eclipse is a <strong>14-menu mod bench</strong> for Hill Climb Racing 2 <strong>1.76.1</strong>. It reads and writes the game's live memory, draws its own overlay, and keeps 28 resources, the level editor, race physics and a cached-content research board within reach. One Lua file. Loaded through Nexus.</p>
-        <div class="hero-actions">
+        <div class="kicker mono"><i></i>HCR2 1.76.1 · ARM64</div>
+        <h1>A mod menu for Hill Climb Racing 2.</h1>
+        <p class="lede">Eclipse adds <b>14 menus</b> to Hill Climb Racing 2 1.76.1: account state, resources, vehicles, tuning, events, the level editor and live race tools. It runs inside GameGuardian with Nexus and writes to the game's memory while it is running.</p>
+        <div class="actions">
           <a class="btn" href="https://github.com/vaelynth/eclipse-releases/releases/download/v1.0.1/Eclipse-v1.0.1-arm64-release.zip">
-            Get v1.0.1 — 1.48 MiB
-            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+            Download v1.0.1
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.2v6.4M3.2 5.2 6 8l2.8-2.8M2 10.4h8" stroke="currentColor" stroke-width="1.3"/></svg>
           </a>
-          <a class="btn ghost" href="#installation">Installation notes</a>
+          <a class="btn ghost" href="#install">How to install</a>
         </div>
-        <div class="hero-foot mono">
-          <span><i class="dot"></i>Public release · 23 Nov 2026</span>
-          <span>Nexus required</span>
-          <span>No APK</span>
-        </div>
-      </div>
-
-      <div class="dial-box">
-        <div class="dial-corners" aria-hidden="true"></div>
-        <svg class="dial" viewBox="0 0 600 600" role="img" aria-labelledby="dialTitle dialDesc">
-          <title id="dialTitle">Eclipse release plate</title>
-          <desc id="dialDesc">Instrument dial showing the public build v1.0.1 for Hill Climb Racing 2 version 1.76.1 on ARM64, loaded through Nexus.</desc>
-          <defs>
-            <radialGradient id="shade" cx="50%" cy="50%" r="50%">
-              <stop offset="60%" stop-color="#0C0E12"/>
-              <stop offset="100%" stop-color="#08090C"/>
-            </radialGradient>
-          </defs>
-
-          <circle cx="300" cy="300" r="288" fill="url(#shade)" stroke="rgba(230,232,235,.13)"/>
-          <circle cx="300" cy="300" r="282" class="ring"/>
-          <circle cx="300" cy="300" r="270" class="ring" stroke-dasharray="1 11"/>
-          <circle cx="300" cy="300" r="258" class="ring"/>
-
-          <!-- 72 minute ticks -->
-          <g class="tick" stroke-width="1">
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(0 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(30 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(60 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(90 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(120 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(150 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(180 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(210 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(240 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(270 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(300 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="42" transform="rotate(330 300 300)"/>
-          </g>
-          <g class="tick" stroke-width="1">
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(10 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(20 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(40 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(50 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(70 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(80 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(100 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(110 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(130 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(140 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(160 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(170 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(190 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(200 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(220 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(230 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(250 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(260 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(280 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(290 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(310 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(320 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(340 300 300)"/>
-            <line x1="300" y1="30" x2="300" y2="37" transform="rotate(350 300 300)"/>
-          </g>
-
-          <path d="M300 64a236 236 0 0 1 204.4 118" fill="none" stroke="#3D2C06" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="300" cy="300" r="221" class="ring"/>
-          <circle cx="300" cy="300" r="196" class="ring-strong" stroke-dasharray="2 6"/>
-
-          <g class="orbit">
-            <circle cx="300" cy="82" r="3.5" fill="#FFB000"/>
-            <circle cx="421" cy="421" r="2" fill="rgba(230,232,235,.35)"/>
-          </g>
-
-          <!-- central eclipse -->
-          <circle cx="300" cy="300" r="132" fill="#08090C" stroke="rgba(230,232,235,.18)"/>
-          <circle cx="300" cy="300" r="118" fill="#0B0D11" stroke="#3D2C06" stroke-width="6"/>
-          <path d="M300 182a118 118 0 0 1 118 118" fill="none" stroke="#FFB000" stroke-width="1.5"/>
-          <circle cx="300" cy="300" r="106" fill="#08090C"/>
-          <circle cx="333" cy="278" r="94" fill="#0B0D11" stroke="rgba(255,176,0,.22)"/>
-          <path d="M229 322a94 94 0 0 0 158-63" fill="none" stroke="#FFB000" stroke-width="2" opacity=".85"/>
-
-          <g text-anchor="middle">
-            <text x="300" y="212" class="label">HILL CLIMB RACING 2</text>
-            <text x="300" y="247" class="data" style="fill:#FFB000">1.76.1</text>
-            <line x1="250" y1="260" x2="350" y2="260" stroke="rgba(230,232,235,.2)"/>
-            <text x="300" y="286" class="data-sm">ECLIPSE</text>
-            <text x="300" y="312" class="label">PUBLIC BUILD</text>
-            <text x="300" y="340" class="data" style="fill:#E6E8EB;font-size:17px">v1.0.1</text>
-            <text x="300" y="366" class="label">ARM64 · AARCH64</text>
-          </g>
-
-          <g text-anchor="middle">
-            <text x="300" y="102" class="label" style="fill:#8A8F98">TARGET LOCK</text>
-            <text x="300" y="496" class="label" style="fill:#8A8F98">NEXUS RUNTIME</text>
-            <text x="300" y="514" class="data-sm" style="fill:#FFB000">REQUIRED</text>
-            <text x="118" y="304" class="label" transform="rotate(-90 118 304)" style="fill:#8A8F98">VAELYNTH</text>
-            <text x="486" y="304" class="label" transform="rotate(90 486 304)" style="fill:#8A8F98">OPTICAL</text>
-          </g>
-          <g class="mono">
-            <text x="46" y="70" class="label">PLATE 01</text>
-            <text x="554" y="70" class="label" text-anchor="end">2026.11.23</text>
-            <text x="46" y="542" class="label">SHA 82FC…DE</text>
-            <text x="554" y="542" class="label" text-anchor="end">1.48 MIB</text>
-          </g>
-        </svg>
-        <div class="dial-cap mono">
-          <span>OCCULTATION / RELEASE PLATE</span>
-          <span class="amber">v1.0.1</span>
+        <div class="facts">
+          <span class="chip"><b>1.48 MiB</b> zip</span>
+          <span class="chip">One Lua file, <b>no APK</b></span>
+          <span class="chip"><b>SHA-256</b> published</span>
+          <span class="chip">Closed source</span>
         </div>
       </div>
-    </div>
 
-    <div class="wrap spec">
-      <div class="spec-grid">
-        <div class="spec-cell">
-          <span class="mono">Target</span>
-          <span class="val">HCR2 1.76.1</span>
+      <div class="app" aria-label="Preview of the Eclipse menu">
+        <div class="app-head">
+          <span class="res">
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.6" stroke="#C9A75B" stroke-width="1.1"/><path d="M6 3.4v5.2" stroke="#C9A75B" stroke-width="1.1"/></svg>
+            3 551 738
+          </span>
+          <span class="res">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.4 10.2 6 6 10.6 1.8 6Z" stroke="#8FA3B8" stroke-width="1.1" fill="none"/></svg>
+            5 011 193
+          </span>
+          <span class="app-title"><b>ECLIPSE</b><span>1.0.1</span></span>
+          <span class="app-icons" aria-hidden="true"><i></i><i></i></span>
         </div>
-        <div class="spec-cell">
-          <span class="mono">Architecture</span>
-          <span class="val">ARM64 <em>/ AArch64 only</em></span>
-        </div>
-        <div class="spec-cell">
-          <span class="mono">Host</span>
-          <span class="val">GameGuardian + Nexus</span>
-        </div>
-        <div class="spec-cell">
-          <span class="mono">Payload</span>
-          <span class="val">Eclipse.lua <em>/ 2.57 MiB</em></span>
+        <div class="app-body">
+          <div class="app-side" aria-hidden="true">
+            <div class="app-search">Search</div>
+            <div class="app-item"><i></i>TEAM MENU</div>
+            <div class="app-item on"><i></i>PLAYER MENU</div>
+            <div class="app-item"><i></i>SHOP MENU</div>
+            <div class="app-item"><i></i>VEHICLE MENU</div>
+            <div class="app-exit">EXIT</div>
+          </div>
+          <div class="app-main">
+            <div class="app-card">
+              <svg class="star-i" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.1"/></svg>
+              <div>
+                <h4><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M1.5 1 7 4 1.5 7Z"/></svg>Frame Stepper</h4>
+                <p>Freeze the game and step one frame at a time.</p>
+              </div>
+              <button class="sw" type="button" aria-pressed="false" aria-label="Frame Stepper"></button>
+            </div>
+            <div class="app-card">
+              <svg class="star-i" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.1"/></svg>
+              <div>
+                <h4><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M1.5 1 7 4 1.5 7Z"/></svg>Auto Detach</h4>
+                <p>Detach parts like the Rally Car roof automatically.</p>
+              </div>
+              <button class="sw" type="button" aria-pressed="true" aria-label="Auto Detach"></button>
+            </div>
+            <div class="app-card">
+              <svg class="star-i" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.1"/></svg>
+              <div>
+                <h4><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M1.5 1 7 4 1.5 7Z"/></svg>Infinite Fuel</h4>
+                <p>Hold fuel at a fixed level instead of letting it drain.</p>
+              </div>
+              <button class="sw" type="button" aria-pressed="false" aria-label="Infinite Fuel"></button>
+            </div>
+            <div class="app-card">
+              <svg class="star-i" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.1"/></svg>
+              <div>
+                <h4><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M1.5 1 7 4 1.5 7Z"/></svg>No Clip</h4>
+                <p>Pass through obstacles by changing the clipping constant.</p>
+              </div>
+              <button class="sw" type="button" aria-pressed="false" aria-label="No Clip"></button>
+            </div>
+            <div class="app-card">
+              <svg class="star-i" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.1"/></svg>
+              <div>
+                <h4><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M1.5 1 7 4 1.5 7Z"/></svg>Speed Hack</h4>
+                <p>Hold the car's speed factor at a value you pick.</p>
+              </div>
+              <button class="sw" type="button" aria-pressed="true" aria-label="Speed Hack"></button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -513,149 +401,217 @@
   <section id="overview">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no mono">01 / 07</div>
-        <h2>Not a trainer with a menu <em>bolted on.</em></h2>
-        <p class="sec-note">Eclipse replaces the usual row of toggles with a layered overlay: tabs, cards, dialogs, a favourites sidebar and a theme system. The work happens underneath, in live memory.</p>
+        <h2>What it is</h2>
       </div>
-      <div class="plate">
+      <div class="overview">
         <div>
-          <p>It patches <strong>Hill Climb Racing 2 1.76.1</strong> while the game is running. The overlay is drawn by a small Android layer; the Lua payload behind it applies the writes, stages its own DEX in GameGuardian's private cache, and removes it again when the menu closes.</p>
-          <p>Features are grouped into <strong>14 menus</strong>, from account state and resource transfers to level-editor limits, camera distance, world gravity and a read-only research board built from the game's own cached content files. Everything is address-pinned to one game build, so the release number and the game version move together.</p>
+          <p>Eclipse patches <b>Hill Climb Racing 2 1.76.1</b> while the game is running. The overlay is drawn by a small Android layer, and the Lua payload behind it applies the writes, stages its own DEX in GameGuardian's private cache, and removes it again when the menu closes.</p>
+          <p>Features are grouped into <b>14 menus</b>, from account state and resource transfers to level editor limits, camera distance, world gravity, and a read only research board built from the game's own cached content files. Everything is address pinned to one game build, so the release number and the game version move together.</p>
         </div>
-        <aside class="plate-aside">
-          <div class="mono">Design lineage</div>
-          <strong>The successor to Void.</strong>
-          <p>Same overlay lineage, rebuilt as one self-contained Lua file. The default theme is an instrument palette: near-black glass, amber signal, hairline rules.</p>
+        <aside class="note">
+          <span class="mono">Lineage</span>
+          <p>The successor to Void, rebuilt as one self contained Lua file. The default theme is a flat dark plate with a single amber accent.</p>
         </aside>
       </div>
     </div>
   </section>
 
-  <section id="capabilities">
+  <section id="menus">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no mono">02 / 07</div>
-        <h2>Fourteen menus, <em>one bench.</em></h2>
-        <p class="sec-note">The index follows the order of the shipped overlay. Each row is a tab; the text beside it names what actually lives inside.</p>
+        <h2>Fourteen menus</h2>
+        <p>The order matches the shipped overlay. Search filters the list. Star a card to mark it.</p>
       </div>
 
-      <div class="ledger">
-        <div class="row"><div class="row-no">01</div><div class="row-name">ACCOUNT</div><div class="row-desc">Name and cooldown, garage power, cups rank and rating, win streaks, tutorial state, research shadow ban, ad-free flag, friends, resource add/remove across 28 resource types, fake VIP, and permanent unlock passes.</div><div class="row-meta">28 resources</div></div>
-        <div class="row"><div class="row-no">02</div><div class="row-name">ADVENTURE</div><div class="row-desc">Fill the season's trove keys, make 500 m blue chests collectible, set credited race distance with trusted replay frames, and zero out the Adventure Shop.</div><div class="row-meta">5,000 m guard</div></div>
-        <div class="row"><div class="row-no">03</div><div class="row-name">CUPS</div><div class="row-desc">Count every race as a win, boost WC and season rank with a doubler, set the pre-race countdown, lift daily and league task limits, freeze the timer, force a cup or keep frenzy ready.</div><div class="row-meta">0–600 s countdown</div></div>
-        <div class="row"><div class="row-no">04</div><div class="row-name">TEAM</div><div class="row-desc">Lift special-ticket limits, bypass team rank and size requirements, clear vehicle allow/ban lists, remove entry fees, and set participants or session duration.</div><div class="row-meta">Team events</div></div>
-        <div class="row"><div class="row-no">05</div><div class="row-name">PLAYER</div><div class="row-desc">Start coordinates and spawn angle, live teleport, frame stepping and reverse, auto detach, fuel holds, no-clip, speed factor, free respawns, and a full rack of live race reward counters.</div><div class="row-meta">Frame control</div></div>
-        <div class="row"><div class="row-no">06</div><div class="row-name">SHOP</div><div class="row-desc">Free chests, repeatable vehicle chests, swap the Legendary offer for any of 19 chest types, and grant shop offers, gifts and IAP products without billing.</div><div class="row-meta">19 chest types</div></div>
-        <div class="row"><div class="row-no">07</div><div class="row-name">VEHICLE</div><div class="row-desc">Show hidden vehicles, permanently unlock vehicles and tuning parts, max upgrades, tuning and masteries, allow duplicate and multiple Mythic parts, and set 3–50 part slots.</div><div class="row-meta">3–50 slots</div></div>
-        <div class="row"><div class="row-no">08</div><div class="row-name">WORLD</div><div class="row-desc">Set horizontal and vertical gravity while playing. Disable the card to return to the level's default.</div><div class="row-meta">Live physics</div></div>
-        <div class="row"><div class="row-no">09</div><div class="row-name">EVENT</div><div class="row-desc">Clear vehicle and tuning restrictions, own the event pass, lift shop purchase limits, zero event costs, remove fees and rank gates, keep windows active and refill tickets.</div><div class="row-meta">Event rules</div></div>
-        <div class="row"><div class="row-no">10</div><div class="row-name">CREATIVE</div><div class="row-desc">Remove the 50-object cap, allow overlap, publish without a test drive, change theme with foreign objects present, scale past the limit, reveal hidden objects, extend camera X, and copy any downloaded track.</div><div class="row-meta">Level editor</div></div>
-        <div class="row"><div class="row-no">11</div><div class="row-name">CAMERA</div><div class="row-desc">Set the minimum and maximum viewing distance instead of accepting the stock camera range.</div><div class="row-meta">Two limits</div></div>
-        <div class="row"><div class="row-no">12</div><div class="row-name">GRAPHICS</div><div class="row-desc">Extend the camera to every ghost in the race, or hide world and terrain textures while collision stays intact.</div><div class="row-meta">Render only</div></div>
-        <div class="row"><div class="row-no">13</div><div class="row-name">DEBUG</div><div class="row-desc">Licence bypass and endpoint blocking, the game's debug mode, time jump, speedhack, FPS counter, audio mixer, hitbox masks, resolution, aspect presets and offset.</div><div class="row-meta">Instrumentation</div></div>
-        <div class="row"><div class="row-no">14</div><div class="row-name">RESEARCH</div><div class="row-desc">A read-only board over cached events, seasons and shop offers: grouped rows, state totals, unreadable-file list and scan provenance. No star or pin controls.</div><div class="row-meta">Read only</div></div>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.2" stroke="currentColor" stroke-width="1.3"/><path d="M9.2 9.2 12.5 12.5" stroke="currentColor" stroke-width="1.3"/></svg>
+          <input id="q" type="search" placeholder="Search menus or features" autocomplete="off" aria-label="Search menus">
+        </div>
+        <span class="count mono" id="count"><b>14</b> of 14</span>
       </div>
-      <div class="ledger-foot mono">
-        <span>Plus a built-in sidebar: favourites, settings, about, exit.</span>
-        <a href="https://github.com/vaelynth/eclipse-releases/releases/tag/v1.0.0">Full v1.0.0 feature ledger →</a>
+
+      <div class="grid" id="grid">
+        <article class="card" data-name="account">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Account"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Account</h3>
+            <span class="tag">28 resources</span>
+          </div>
+          <p>Name and cooldown, garage power, cups rank and rating, win streaks, tutorial state, research shadow ban, ad free flag, friends, resource add and remove across 28 types, fake VIP, permanent unlock passes.</p>
+        </article>
+
+        <article class="card" data-name="adventure">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Adventure"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Adventure</h3>
+            <span class="tag">5,000 m guard</span>
+          </div>
+          <p>Fill the season's trove keys, make 500 m blue chests collectible, set credited race distance with trusted replay frames, and zero out the Adventure Shop.</p>
+        </article>
+
+        <article class="card" data-name="cups">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Cups"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Cups</h3>
+            <span class="tag">0 to 600 s</span>
+          </div>
+          <p>Count every race as a win, boost WC and season rank with a doubler, set the pre race countdown, lift daily and league task limits, freeze the timer, force a cup or keep frenzy ready.</p>
+        </article>
+
+        <article class="card" data-name="team">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Team"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Team</h3>
+            <span class="tag">Team events</span>
+          </div>
+          <p>Lift special ticket limits, bypass team rank and size requirements, clear vehicle allow and ban lists, remove entry fees, and set participants or session duration.</p>
+        </article>
+
+        <article class="card" data-name="player">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Player"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Player</h3>
+            <span class="tag">Frame control</span>
+          </div>
+          <p>Start coordinates and spawn angle, live teleport, frame stepping and reverse, auto detach, fuel holds, no clip, speed factor, free respawns, and live race reward counters.</p>
+        </article>
+
+        <article class="card" data-name="shop">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Shop"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Shop</h3>
+            <span class="tag">19 chest types</span>
+          </div>
+          <p>Free chests, repeatable vehicle chests, swap the Legendary offer for any of 19 chest types, and grant shop offers, gifts and IAP products without billing.</p>
+        </article>
+
+        <article class="card" data-name="vehicle">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Vehicle"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Vehicle</h3>
+            <span class="tag">3 to 50 slots</span>
+          </div>
+          <p>Show hidden vehicles, permanently unlock vehicles and tuning parts, max upgrades, tuning and masteries, allow duplicate and multiple Mythic parts, and set 3 to 50 part slots.</p>
+        </article>
+
+        <article class="card" data-name="world">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star World"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>World</h3>
+            <span class="tag">Live physics</span>
+          </div>
+          <p>Set horizontal and vertical gravity while playing. Disable the card to return to the level's default.</p>
+        </article>
+
+        <article class="card" data-name="event">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Event"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Event</h3>
+            <span class="tag">Event rules</span>
+          </div>
+          <p>Clear vehicle and tuning restrictions, own the event pass, lift shop purchase limits, zero event costs, remove fees and rank gates, keep windows active and refill tickets.</p>
+        </article>
+
+        <article class="card" data-name="creative">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Creative"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Creative</h3>
+            <span class="tag">Level editor</span>
+          </div>
+          <p>Remove the 50 object cap, allow overlap, publish without a test drive, change theme with foreign objects present, scale past the limit, reveal hidden objects, extend camera X, and copy any downloaded track.</p>
+        </article>
+
+        <article class="card" data-name="camera">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Camera"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Camera</h3>
+            <span class="tag">Two limits</span>
+          </div>
+          <p>Set the minimum and maximum viewing distance instead of accepting the stock camera range.</p>
+        </article>
+
+        <article class="card" data-name="graphics">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Graphics"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Graphics</h3>
+            <span class="tag">Render only</span>
+          </div>
+          <p>Extend the camera to every ghost in the race, or hide world and terrain textures while collision stays intact.</p>
+        </article>
+
+        <article class="card" data-name="debug">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Debug"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Debug</h3>
+            <span class="tag">Instrumentation</span>
+          </div>
+          <p>Licence bypass and endpoint blocking, the game's debug mode, time jump, speedhack, FPS counter, audio mixer, hitbox masks, resolution, aspect presets and offset.</p>
+        </article>
+
+        <article class="card" data-name="research">
+          <div class="card-top">
+            <button class="star-btn" type="button" aria-pressed="false" aria-label="Star Research"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.6 8.7 5l3.7.5-2.7 2.6.6 3.7L7 10.1 3.7 11.8l.6-3.7L1.6 5.5 5.3 5Z" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <h3>Research</h3>
+            <span class="tag">Read only</span>
+          </div>
+          <p>A read only board over cached events, seasons and shop offers: grouped rows, state totals, unreadable file list and scan provenance. No star or pin controls.</p>
+        </article>
+      </div>
+      <p class="empty" id="empty">No menu matches that search.</p>
+      <p class="dist" style="margin-top:18px">Plus a built in sidebar: favourites, settings, about, exit. <a href="https://github.com/vaelynth/eclipse-releases/releases/tag/v1.0.0">Full v1.0.0 feature list</a></p>
+    </div>
+  </section>
+
+  <section id="theme">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The look</h2>
+        <p>One accent, a dark plate, clear type and a 12 px card radius. Text colour, size, cards per row, window size, opacity, sidebar symbol and font are adjustable in Settings.</p>
+      </div>
+      <div class="theme">
+        <div class="swatch"><i style="background:#FFB000"></i><div><span>Accent</span><code>#FFB000</code></div></div>
+        <div class="swatch"><i style="background:#3D2C06"></i><div><span>Deep gold</span><code>#3D2C06</code></div></div>
+        <div class="swatch"><i style="background:#1B1E24"></i><div><span>Card</span><code>#1B1E24</code></div></div>
+        <div class="swatch"><i style="background:#12151A"></i><div><span>Panel</span><code>#12151A</code></div></div>
+        <div class="swatch"><i style="background:#08090C"></i><div><span>Plate</span><code>#08090C</code></div></div>
+      </div>
+      <div class="tokens">
+        <div><span>Edge</span><b>#33FFFFFF</b></div>
+        <div><span>Card radius</span><b>12 px</b></div>
+        <div><span>Type</span><b>Instrument serif / plex mono</b></div>
+        <div><span>Favourites</span><b>Pinned sidebar copy</b></div>
+        <div><span>Exit button</span><b>Arms on first tap</b></div>
+        <div><span>Themes</span><b>Export, browse, clear</b></div>
       </div>
     </div>
   </section>
 
-  <section id="research">
+  <section id="install">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no mono">03 / 07</div>
-        <h2>The game's cached <em>paper trail.</em></h2>
-        <p class="sec-note">Research does not ask the server anything. It decrypts definitions the game already keeps on disk and presents what it can prove.</p>
+        <h2>Install</h2>
+        <p>The release archive contains exactly one file. If yours contains an installer, it did not come from this repository.</p>
       </div>
-      <div class="research">
-        <div class="research-copy">
-          <div class="mono">Read path</div>
-          <p>Events, seasons and shop offers are decoded from the game's own cached content files. The board sorts them by state, lists every file it could not read, and prints where the scan happened and when.</p>
-          <p>It is a reference view, not a live session inspector: entries are authored definitions, and an event whose files are no longer cached cannot appear. Missing keys are omitted rather than guessed.</p>
-        </div>
-        <div class="scan" role="img" aria-label="Research board fields: reads events, seasons, shop offers; groups public, team, minor, major; states running, upcoming, finished, undated, unreadable; source cached game files with root scan.">
-          <div class="scan-top mono"><span>RESEARCH / BOARD</span><span class="amber">READ ONLY</span></div>
-          <div class="scan-grid">
-            <div>Reads</div><div>Events · Seasons · Shop offers</div>
-            <div>Events grouped</div><div>Public · Team · Minor · Major</div>
-            <div>States</div><div>Running · Upcoming · Finished · Undated · Unreadable</div>
-            <div>Shop grouped</div><div>Running · Upcoming · Finished · No schedule</div>
-            <div>Issues</div><div>Every file that could not be decoded</div>
-            <div>Source</div><div>Scan mode · game folder · root status · scan time</div>
-          </div>
-          <div class="scan-foot">About this data: authored definitions, not live session state.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="interface">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-no mono">04 / 07</div>
-        <h2>An overlay that knows it is <em>an instrument.</em></h2>
-        <p class="sec-note">The default theme is deliberately quiet. One accent, a dark plate, clear type and a 12 px card radius. Themes can be exported, browsed and cleared.</p>
-      </div>
-      <div class="interface">
-        <div class="specimen">
-          <div class="specimen-bar">
-            <span class="specimen-title">ECLIPSE / DEFAULT</span>
-            <span class="specimen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          </div>
-          <div class="specimen-row"><span>Protection</span><span class="toggle on" aria-hidden="true"></span></div>
-          <div class="specimen-row"><span>Infinite fuel</span><span class="toggle" aria-hidden="true"></span></div>
-          <div class="specimen-row"><span>Free purchases</span><span class="toggle" aria-hidden="true"></span></div>
-          <div class="swatches" aria-label="Default palette">
-            <div class="swatch" style="background:#FFB000"><span>FFB000</span></div>
-            <div class="swatch" style="background:#3D2C06"><span>3D2C06</span></div>
-            <div class="swatch" style="background:#1B1E24"><span>1B1E24</span></div>
-            <div class="swatch" style="background:#12151A"><span>12151A</span></div>
-            <div class="swatch" style="background:#08090C"><span>08090C</span></div>
-          </div>
-        </div>
-        <div class="interface-copy">
-          <p>Cards sit on a near-black plate with a hairline edge. The accent is amber, the second stop a dark gold. Text colour, size, cards per row, window size, opacity, sidebar symbol and font are all adjustable in Settings.</p>
-          <p>Favourites pin any card into a synchronized sidebar copy, options included. The exit button arms on the first tap and closes on the second — no accidental shutdown mid-race.</p>
-          <dl class="token-list mono">
-            <div><dt>Accent</dt><dd>#FFB000</dd></div>
-            <div><dt>Plate</dt><dd>#08090C / #12151A / #1B1E24</dd></div>
-            <div><dt>Edge</dt><dd>#33FFFFFF</dd></div>
-            <div><dt>Card radius</dt><dd>12 px</dd></div>
-            <div><dt>Type</dt><dd>Instrument serif / plex mono</dd></div>
-          </dl>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="installation">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-no mono">05 / 07</div>
-        <h2>Five steps, <em>no APK.</em></h2>
-        <p class="sec-note">The release archive contains exactly one file. If yours contains an installer, it did not come from this repository.</p>
-      </div>
-      <div class="req">
-        <div>
+      <div class="install">
+        <div class="block">
           <h3>Before you start</h3>
-          <ul class="checklist">
-            <li><span><b>Hill Climb Racing 2 1.76.1</b> installed. No other build is addressed.</span></li>
-            <li><span><b>ARM64 / AArch64</b> device. There is no public x86 or x86_64 build.</span></li>
-            <li><span><b>GameGuardian</b> working on the device, with root access.</span></li>
-            <li><span><b>Nexus</b> loaded. Eclipse checks for it and refuses to start without it.</span></li>
-            <li><span><b>Overlay permission</b> available for the host app, since the menu is drawn over the game.</span></li>
+          <ul class="checks">
+            <li><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4 5.6 10.5 11.5 4" stroke="currentColor" stroke-width="1.6"/></svg><span><b>Hill Climb Racing 2 1.76.1</b> installed. No other build is addressed.</span></li>
+            <li><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4 5.6 10.5 11.5 4" stroke="currentColor" stroke-width="1.6"/></svg><span><b>ARM64 / AArch64</b> device. There is no public x86 or x86_64 build.</span></li>
+            <li><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4 5.6 10.5 11.5 4" stroke="currentColor" stroke-width="1.6"/></svg><span><b>GameGuardian</b> working on the device, with root access.</span></li>
+            <li><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4 5.6 10.5 11.5 4" stroke="currentColor" stroke-width="1.6"/></svg><span><b>Nexus</b> loaded. Eclipse checks for it and refuses to start without it.</span></li>
+            <li><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4 5.6 10.5 11.5 4" stroke="currentColor" stroke-width="1.6"/></svg><span><b>Overlay permission</b> for the host app, since the menu is drawn over the game.</span></li>
           </ul>
-          <div class="warn"><b>Version lock is real.</b> The payload patches fixed addresses in one game build. Updating HCR2 before a matching Eclipse release will break writes, not gracefully fall back.</div>
+          <p class="warn"><b>Version lock is real.</b> The payload patches fixed addresses in one game build. Updating HCR2 before a matching Eclipse release will break writes, not gracefully fall back.</p>
         </div>
-        <div>
-          <h3>Install</h3>
+        <div class="block">
+          <h3>Five steps</h3>
           <ol class="steps">
-            <li><div><strong>Download the archive</strong><p><span class="inline-code">Eclipse-v1.0.1-arm64-release.zip</span>, 1,556,570 bytes.</p></div></li>
-            <li><div><strong>Extract <span class="inline-code">Eclipse.lua</span></strong><p>It is the only file inside. Keep it somewhere GameGuardian can read; shared storage is fine for the script itself.</p></div></li>
+            <li><div><strong>Download the archive</strong><p><code class="inl">Eclipse-v1.0.1-arm64-release.zip</code>, 1,556,570 bytes.</p></div></li>
+            <li><div><strong>Extract Eclipse.lua</strong><p>It is the only file inside. Keep it somewhere GameGuardian can read; shared storage is fine for the script itself.</p></div></li>
             <li><div><strong>Start the game, then GameGuardian</strong><p>Attach GameGuardian to Hill Climb Racing 2 and confirm Nexus is active.</p></div></li>
-            <li><div><strong>Load the script</strong><p>Run <span class="inline-code">Eclipse.lua</span> from GameGuardian's script list. On first run, grant the overlay permission if Android asks.</p></div></li>
+            <li><div><strong>Load the script</strong><p>Run <code class="inl">Eclipse.lua</code> from GameGuardian's script list. On first run, grant the overlay permission if Android asks.</p></div></li>
             <li><div><strong>Open the menu and work</strong><p>Eclipse stages its DEX in GameGuardian's private cache, draws the overlay, and deletes the staged DEX once the menu closes. Reload the script to reopen.</p></div></li>
           </ol>
         </div>
@@ -666,14 +622,10 @@
   <section id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no mono">06 / 07</div>
-        <h2>Questions worth <em>asking.</em></h2>
-        <p class="sec-note">Short answers, including the ones that end in “no”.</p>
+        <h2>Questions</h2>
       </div>
       <div class="faq">
-        <div>
-          <p class="mono dim" style="max-width:34ch">Eclipse is a memory-level tool. It can desynchronize the client, and Fingersoft can change or reject anything it sends.</p>
-        </div>
+        <p class="dim" style="font-size:13.5px;line-height:1.65;max-width:36ch">Eclipse is a memory level tool. It can desynchronize the client, and Fingersoft can change or reject anything it sends.</p>
         <div class="faq-list">
           <details>
             <summary>Does it work on an emulator, x86 tablet or iOS?</summary>
@@ -692,16 +644,16 @@
             <p>No. The release is a zip containing one Lua file. The Android overlay and its DEX are embedded in that payload and staged at runtime, then removed when the menu closes.</p>
           </details>
           <details>
-            <summary>What exactly does Research read?</summary>
-            <p>The game's cached event, season and shop content files, decrypted and decoded locally. It is read-only, has no star or pin controls, and lists unreadable files instead of hiding them. Dead entries whose files are no longer cached cannot be shown.</p>
-          </details>
-          <details>
-            <summary>Can I repost the release?</summary>
-            <p>Unmodified official releases may be redistributed under the repository's <a href="https://github.com/vaelynth/eclipse-releases/blob/main/LICENSE">LICENSE</a>. The source is closed and is not part of this repository.</p>
+            <summary>What does Research read?</summary>
+            <p>The game's cached event, season and shop content files, decrypted and decoded locally. It is read only, has no star or pin controls, and lists unreadable files instead of hiding them. Entries whose files are no longer cached cannot be shown.</p>
           </details>
           <details>
             <summary>Which download should I pick?</summary>
             <p>v1.0.1. It fixes the v1.0.0 bug that caused all memory write operations to fail. The assets are otherwise the same shape and target.</p>
+          </details>
+          <details>
+            <summary>Can I repost the release?</summary>
+            <p>Unmodified official releases may be redistributed under the repository's <a href="https://github.com/vaelynth/eclipse-releases/blob/main/LICENSE">LICENSE</a>. The source is closed and is not part of this repository.</p>
           </details>
         </div>
       </div>
@@ -711,55 +663,59 @@
   <section id="releases">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no mono">07 / 07</div>
-        <h2>Release <em>ledger.</em></h2>
-        <p class="sec-note">Two public builds. Both target HCR2 1.76.1 on ARM64 and ship the same single-file payload.</p>
+        <h2>Releases</h2>
+        <p>Two public builds. Both target HCR2 1.76.1 on ARM64 and ship the same single file payload.</p>
       </div>
-      <div class="rel-grid">
-        <div>
-          <article class="release">
-            <div class="release-head">
-              <span class="release-ver">v1.0.1</span>
-              <span class="release-tag">CURRENT</span>
-              <span class="release-date mono">23 NOV 2026</span>
-            </div>
-            <p>Fixes the critical bug in v1.0.0 that caused every memory write to fail. Use this build.</p>
-            <dl>
-              <dt>Asset</dt><dd>Eclipse-v1.0.1-arm64-release.zip</dd>
-              <dt>Size</dt><dd>1,556,570 bytes · 1.48 MiB</dd>
-              <dt>Contents</dt><dd>Eclipse.lua · 2,699,718 bytes</dd>
-              <dt>SHA-256</dt><dd>82fcf10db1c9ec4efa3d9f985462f17fc37c3937bd2859e241c87d618e8e3dde</dd>
-            </dl>
-          </article>
-          <article class="release">
-            <div class="release-head">
-              <span class="release-ver">v1.0.0</span>
-              <span class="release-tag" style="border-color:var(--line-strong);color:var(--dim)">SUPERSEDED</span>
-              <span class="release-date mono">23 NOV 2026</span>
-            </div>
-            <p>First public build. Ships the full 14-menu feature set described above, but breaks all memory writes. Kept for reference only.</p>
-            <dl>
-              <dt>Asset</dt><dd>Eclipse-v1.0.0-arm64-release.zip</dd>
-              <dt>Size</dt><dd>1,642,610 bytes · 1.57 MiB</dd>
-              <dt>SHA-256</dt><dd>ec5d11061544ef525f3162f2632ebf2c0e9a46c167ef534bba5421285496e5c3</dd>
-            </dl>
-          </article>
-        </div>
-        <aside class="rel-aside">
-          <p class="mono" style="color:var(--amber)">Distribution</p>
-          <p>Downloads are served from GitHub Releases. Check the SHA-256 against the archive before loading it. If it differs, delete it and download again.</p>
-          <p>Release notes, tags and older files live in the public releases repository.</p>
-          <a class="btn" href="https://github.com/vaelynth/eclipse-releases/releases">
-            All releases
-            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
-          </a>
-          <ul class="rel-links">
-            <li><a href="https://github.com/vaelynth/eclipse-releases/releases/download/v1.0.1/Eclipse-v1.0.1-arm64-release.zip">v1.0.1 / arm64 <span>ZIP</span></a></li>
-            <li><a href="https://github.com/vaelynth/eclipse-releases/releases/tag/v1.0.0">v1.0.0 feature notes <span>GH</span></a></li>
-            <li><a href="https://github.com/vaelynth/eclipse-releases/blob/main/LICENSE">Redistribution terms <span>LICENSE</span></a></li>
-          </ul>
-        </aside>
+      <div class="rels">
+        <article class="rel current">
+          <div class="rel-head">
+            <span class="rel-ver">v1.0.1</span>
+            <span class="tag" style="border-color:rgba(255,176,0,.4);color:var(--amber)">Current</span>
+            <span class="rel-date mono">23 Nov 2026</span>
+          </div>
+          <p>Fixes the critical bug in v1.0.0 that caused every memory write to fail. Use this build.</p>
+          <dl class="dl">
+            <dt>Asset</dt><dd>Eclipse-v1.0.1-arm64-release.zip</dd>
+            <dt>Size</dt><dd>1,556,570 bytes · 1.48 MiB</dd>
+            <dt>Contents</dt><dd>Eclipse.lua · 2,699,718 bytes</dd>
+            <dt>SHA-256</dt>
+            <dd>
+              <span class="sha-row">
+                <span id="sha101">82fcf10db1c9ec4efa3d9f985462f17fc37c3937bd2859e241c87d618e8e3dde</span>
+                <button class="copy" type="button" data-copy="82fcf10db1c9ec4efa3d9f985462f17fc37c3937bd2859e241c87d618e8e3dde">Copy</button>
+              </span>
+            </dd>
+          </dl>
+          <div class="rel-actions">
+            <a class="btn" href="https://github.com/vaelynth/eclipse-releases/releases/download/v1.0.1/Eclipse-v1.0.1-arm64-release.zip">Download</a>
+            <a class="btn ghost" href="https://github.com/vaelynth/eclipse-releases/releases">All releases</a>
+          </div>
+        </article>
+
+        <article class="rel">
+          <div class="rel-head">
+            <span class="rel-ver">v1.0.0</span>
+            <span class="tag">Superseded</span>
+            <span class="rel-date mono">23 Nov 2026</span>
+          </div>
+          <p>First public build. Ships the full 14 menu feature set, but breaks all memory writes. Kept for reference only.</p>
+          <dl class="dl">
+            <dt>Asset</dt><dd>Eclipse-v1.0.0-arm64-release.zip</dd>
+            <dt>Size</dt><dd>1,642,610 bytes · 1.57 MiB</dd>
+            <dt>SHA-256</dt>
+            <dd>
+              <span class="sha-row">
+                <span>ec5d11061544ef525f3162f2632ebf2c0e9a46c167ef534bba5421285496e5c3</span>
+                <button class="copy" type="button" data-copy="ec5d11061544ef525f3162f2632ebf2c0e9a46c167ef534bba5421285496e5c3">Copy</button>
+              </span>
+            </dd>
+          </dl>
+          <div class="rel-actions">
+            <a class="btn ghost" href="https://github.com/vaelynth/eclipse-releases/releases/tag/v1.0.0">Release notes</a>
+          </div>
+        </article>
       </div>
+      <p class="dist">Downloads are served from GitHub Releases. Check the SHA-256 against the archive before loading it. If it differs, delete it and download again.</p>
     </div>
   </section>
 </main>
@@ -768,19 +724,91 @@
   <div class="wrap foot">
     <div>
       <div class="foot-brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#FFB000" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#08090C" stroke="#3D2C06" stroke-width="3"/><path d="M16 2a14 14 0 0 1 14 14" fill="none" stroke="#FFB000" stroke-width="1.5"/></svg>
-        <span class="mono" style="font-size:11px;letter-spacing:.22em">ECLIPSE / VAELYNTH</span>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#08090C"/><circle cx="16" cy="16" r="11" fill="none" stroke="#FFB000" stroke-width="1.2"/><circle cx="16" cy="16" r="7" fill="#08090C" stroke="#3D2C06" stroke-width="2.6"/><path d="M16 5a11 11 0 0 1 11 11" fill="none" stroke="#FFB000" stroke-width="1.8"/></svg>
+        <span class="mono">ECLIPSE / VAELYNTH</span>
       </div>
       <p>Hill Climb Racing 2 is a trademark of Fingersoft. Eclipse is an independent project and is not affiliated with or endorsed by Fingersoft.</p>
-      <p>Closed-source software. Redistribution permitted for unmodified official releases only. © 2026 Vaelynth Organization.</p>
+      <p>Closed source software. Redistribution permitted for unmodified official releases only. © 2026 Vaelynth Organization.</p>
     </div>
-    <div class="foot-links mono">
+    <div class="foot-links">
       <a href="https://github.com/vaelynth/eclipse-releases">GitHub</a>
       <a href="https://github.com/vaelynth/eclipse-releases/releases">Releases</a>
       <a href="https://github.com/vaelynth/eclipse-releases/blob/main/LICENSE">License</a>
-      <a href="#top">Top ↑</a>
+      <a href="#top">Top</a>
     </div>
   </div>
 </footer>
+
+<script>
+  // preview toggles
+  document.querySelectorAll('.sw').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  // search
+  var q = document.getElementById('q');
+  var grid = document.getElementById('grid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+
+  function filter() {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var hit = !term || c.textContent.toLowerCase().indexOf(term) > -1;
+      c.hidden = !hit;
+      if (hit) shown++;
+    });
+    count.innerHTML = '<b>' + shown + '</b> of ' + cards.length;
+    empty.classList.toggle('on', shown === 0);
+  }
+  q.addEventListener('input', filter);
+
+  // stars
+  var key = 'eclipse-starred';
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { saved = []; }
+
+  cards.forEach(function (c) {
+    var btn = c.querySelector('.star-btn');
+    var name = c.getAttribute('data-name');
+    function set(on) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', (on ? 'Unstar ' : 'Star ') + c.querySelector('h3').textContent);
+      c.classList.toggle('starred', on);
+      saved = saved.filter(function (n) { return n !== name; });
+      if (on) saved.push(name);
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+    }
+    set(saved.indexOf(name) > -1);
+    btn.addEventListener('click', function () {
+      set(btn.getAttribute('aria-pressed') !== 'true');
+    });
+  });
+
+  // sha copy
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy');
+      var done = function () {
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var t = document.createElement('textarea');
+        t.value = text;
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+    });
+  });
+</script>
 </body>
 </html>
