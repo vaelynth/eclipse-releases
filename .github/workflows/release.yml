@@ -1,0 +1,67 @@
+name: Release
+
+# Thin public workflow: the real build logic lives in payload.enc
+# (age-encrypted; decrypted only on the ephemeral runner with the
+# AGE_SECRET_KEY secret). The private source is checked out with
+# SOURCE_PAT. Nothing sensitive is in this file.
+
+on:
+  workflow_dispatch:
+    inputs:
+      allow_unsupported:
+        description: "Unused placeholder for future version overrides"
+        type: boolean
+        default: false
+  schedule:
+    # Weekly rebuild of the currently supported version.
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-34 build-tools;34.0.0 ndk;26.3.11579264"
+
+      - name: Checkout private source
+        uses: actions/checkout@v4
+        with:
+          repository: vaelynth/native-eclipse
+          token: ${{ secrets.SOURCE_PAT }}
+          path: src
+          fetch-depth: 1
+
+      - name: Init private submodules
+        env:
+          SOURCE_PAT: ${{ secrets.SOURCE_PAT }}
+        run: |
+          git -C src config --global url."https://x-access-token:${SOURCE_PAT}@github.com/".insteadOf "https://github.com/"
+          git -C src submodule update --init --recursive
+
+      - name: Decrypt build payload
+        env:
+          AGE_SECRET_KEY: ${{ secrets.AGE_SECRET_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq age
+          mkdir -p "$RUNNER_TEMP/payload"
+          age -d -o "$RUNNER_TEMP/payload.tar.gz" payload.enc
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/payload"
+          rm -f "$RUNNER_TEMP/payload.tar.gz"
+
+      - name: Build and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_PAT: ${{ secrets.SOURCE_PAT }}
+          SRC_DIR: ${{ github.workspace }}/src
+        run: bash "$RUNNER_TEMP/payload/build.sh"
