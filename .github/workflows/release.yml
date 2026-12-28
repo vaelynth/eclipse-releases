@@ -65,5 +65,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_PAT: ${{ secrets.SOURCE_PAT }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
           SRC_DIR: ${{ github.workspace }}/src
         run: bash "$RUNNER_TEMP/payload/build.sh"
