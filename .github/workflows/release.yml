@@ -1,6 +1,6 @@
-name: Release
+name: Release Eclipse
 
-# Thin public workflow: the real build logic lives in payload.enc
+# Thin public workflow: the real build logic lives in build.payload.enc
 # (age-encrypted; decrypted only on the ephemeral runner with the
 # AGE_SECRET_KEY secret). The private source is checked out with
 # SOURCE_PAT. Nothing sensitive is in this file.
@@ -20,7 +20,8 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  build-release:
+    name: Build & publish
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +58,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/payload"
           umask 077
           printf '%s' "$AGE_SECRET_KEY" > "$RUNNER_TEMP/age-key.txt"
-          age -d -i "$RUNNER_TEMP/age-key.txt" -o "$RUNNER_TEMP/payload.tar.gz" payload.enc
+          age -d -i "$RUNNER_TEMP/age-key.txt" -o "$RUNNER_TEMP/payload.tar.gz" build.payload.enc
           tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/payload"
           rm -f "$RUNNER_TEMP/payload.tar.gz" "$RUNNER_TEMP/age-key.txt"
 
