@@ -1,71 +1,75 @@
 name: Release Eclipse
 
-# Thin public workflow: the real build logic lives in build.payload.enc
-# (age-encrypted; decrypted only on the ephemeral runner with the
-# AGE_SECRET_KEY secret). The private source is checked out with
-# SOURCE_PAT. Nothing sensitive is in this file.
+# Builds a stable release from a clean, tagged private-main head with the
+# tracked tools/ci_build.py pipeline. The encrypted payload is no longer
+# decrypted or executed; secrets stay scoped to the step that needs them.
 
 on:
   workflow_dispatch:
-    inputs:
-      allow_unsupported:
-        description: "Unused placeholder for future version overrides"
-        type: boolean
-        default: false
-  schedule:
-    # Weekly rebuild of the currently supported version.
-    - cron: "0 6 * * 1"
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: release-eclipse
+  cancel-in-progress: false
 
 jobs:
   build-release:
-    name: Build & publish
+    name: Build & publish release
+    if: github.repository == 'vaelynth/eclipse-releases' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Check workflow ref
+        run: |
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$GITHUB_REPOSITORY" = "vaelynth/eclipse-releases"
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with:
           packages: "platforms;android-34 build-tools;34.0.0 ndk;26.3.11579264"
 
       - name: Checkout private source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: vaelynth/native-eclipse
+          ref: main
           token: ${{ secrets.SOURCE_PAT }}
           path: src
-          fetch-depth: 1
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Init private submodules
+      - name: Verify source branch and init submodules
         env:
           SOURCE_PAT: ${{ secrets.SOURCE_PAT }}
         run: |
-          git -C src config --global url."https://x-access-token:${SOURCE_PAT}@github.com/".insteadOf "https://github.com/"
-          git -C src submodule update --init --recursive
+          git -C src checkout -B main
+          test "$(git -C src rev-parse HEAD)" = "$(git -C src rev-parse origin/main)"
+          git -C src -c "url.https://x-access-token:${SOURCE_PAT}@github.com/.insteadOf=https://github.com/" fetch --force --tags origin
+          git -C src -c "url.https://x-access-token:${SOURCE_PAT}@github.com/.insteadOf=https://github.com/" submodule update --init --recursive
 
-      - name: Decrypt build payload
+      - name: Fetch supported stock bundle
         env:
-          AGE_SECRET_KEY: ${{ secrets.AGE_SECRET_KEY }}
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq age
-          mkdir -p "$RUNNER_TEMP/payload"
-          umask 077
-          printf '%s' "$AGE_SECRET_KEY" > "$RUNNER_TEMP/age-key.txt"
-          age -d -i "$RUNNER_TEMP/age-key.txt" -o "$RUNNER_TEMP/payload.tar.gz" build.payload.enc
-          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/payload"
-          rm -f "$RUNNER_TEMP/payload.tar.gz" "$RUNNER_TEMP/age-key.txt"
+          SOURCE_PAT: ${{ secrets.SOURCE_PAT }}
+          STOCK_BUNDLE: ${{ runner.temp }}/stock_bundle.apks
+        run: python3 src/tools/ci_build.py fetch-stock --out "$STOCK_BUNDLE"
 
-      - name: Build and publish release
+      - name: Build release APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          STOCK_BUNDLE: ${{ runner.temp }}/stock_bundle.apks
+          META: ${{ runner.temp }}/ci-release.json
+        run: python3 src/tools/ci_build.py build --channel release --stock-bundle "$STOCK_BUNDLE" --meta "$META"
+
+      - name: Publish stable release
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_PAT: ${{ secrets.SOURCE_PAT }}
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-          SRC_DIR: ${{ github.workspace }}/src
-        run: bash "$RUNNER_TEMP/payload/build.sh"
+          META: ${{ runner.temp }}/ci-release.json
+        run: python3 src/tools/ci_build.py publish --meta "$META" --channel release --dest-repo "$GITHUB_REPOSITORY"
